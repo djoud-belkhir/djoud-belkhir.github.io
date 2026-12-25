@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Djoud El Hak Belkhir portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Djoud El Hak Belkhir, AI engineer. Computer vision, LLM and RAG systems, measured and deployed.">
+<meta property="og:title" content="Djoud El Hak Belkhir portfolio">
+<meta property="og:description" content="Djoud El Hak Belkhir, AI engineer. Computer vision, LLM and RAG systems, measured and deployed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://djoud-belkhir.github.io/">
+<meta property="og:image" content="https://djoud-belkhir.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.sec{padding:clamp(56px,6.5vw,100px) var(--g) 0}
+.sec>h2{font-size:clamp(36px,4.4vw,62px);margin-bottom:clamp(24px,3vw,44px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to content</a>
+<header class="nav"><b><a class="k" href="#top">Djoud El Hak Belkhir</a></b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></header>
+<main id="top">
+
+<style>
+.hero{min-height:min(calc(100svh - 60px),940px);display:grid;grid-template-rows:auto minmax(400px,1fr)}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 6vw;align-items:end;padding:clamp(20px,3vh,44px) var(--g) clamp(24px,3.5vh,40px)}
+h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
+.who{font-size:clamp(18px,1.45vw,21px);line-height:1.4;margin-top:20px;max-width:46ch}
+.facts{border-top:1px solid var(--line);margin-bottom:18px}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16.5px}.facts dt{color:var(--soft)}.facts dd{font-weight:600}
+.strips{display:flex}
+.strips a{position:relative;flex:1 1 0;overflow:hidden;text-decoration:none;color:var(--ink);transition:flex-grow .5s cubic-bezier(.2,.8,.2,1);background:var(--c)}
+.strips a.w{color:#fff}
+.strips img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.strips a:hover,.strips a:focus-visible{flex-grow:1.45;outline-offset:-6px}
+.strips span{position:absolute;left:18px;right:12px;top:14px;line-height:1.25;font-size:16px}
+.strips span b{display:block;font-size:20px;font-weight:650;letter-spacing:-.015em}
+.strips div{position:absolute;left:18px;right:12px;bottom:16px;line-height:1.25;font-size:16px}
+.strips strong{display:block;font-size:clamp(25px,2.3vw,38px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin-bottom:6px;white-space:nowrap}
+@media(max-width:1100px){.hero{min-height:0;grid-template-rows:auto 440px}.strips{overflow-x:auto;scroll-snap-type:x mandatory}.strips a{flex:0 0 min(64vw,270px)!important;scroll-snap-align:start}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero">
+  <div class="top">
+    <div><h1>I build AI systems you can check.</h1><p class="who">I'm Djoud, an AI engineer in computer vision and LLMs. I take systems from data to production and measure what each choice is worth.</p></div>
+    <div>
+      <dl class="facts">
+        <div><dt>Looking for</dt><dd>AI engineer internship, 4 to 6 months</dd></div>
+        <div><dt>From</dt><dd>Late February 2027, ideally March</dd></div>
+        <div><dt>Where</dt><dd>Paris first, then France, Europe, Canada</dd></div>
+        <div><dt>Now</dt><dd>M2 in AI, Université Paris-Saclay</dd></div>
+      </dl>
+      <div class="links"><a class="btn on" href="#contact">Contact me</a><a class="btn" href="https://github.com/djihad-elhak">GitHub</a><a class="btn" href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/">LinkedIn</a></div>
+    </div>
+  </div>
+  <nav class="strips" aria-label="Main projects" id="strips"></nav>
+</section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) minmax(0,3fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,2.6vw,38px) 0;border-top:1.5px solid var(--ink)}
+.job img{height:44px;width:auto;margin-bottom:14px}.job .d{font-weight:600}.job .s{color:var(--soft);font-size:16px}
+.job h3{font-size:clamp(24px,2.2vw,32px)}.job h3+p{margin:6px 0 16px;color:var(--soft)}
+.job li{padding-left:22px;position:relative;margin-top:9px;max-width:64ch}.job li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--k,var(--ink))}
+@media(max-width:900px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+  <article class="job" style="--k:#1f2bd6">
+    <div><img src="img/cerist.webp" alt="CERIST logo"><p class="d">Sept. 2025 to Feb. 2026</p><p class="s">6 months, Algiers</p></div>
+    <div><h3>AI engineer intern, computer vision</h3><p>CERIST, national research centre</p>
+      <ul><li>Built a computer vision system that detects and tracks sperm cells in microscope videos and measures their motility.</li><li>Cut the analysis of a clip from <b>195 s to 4.6 s</b> on two CPU cores, with a detector <b>53 times smaller</b> than YOLO11m.</li><li>Shipped it in a desktop application with calibration, graded reports and an audit trail, and wrote the paper.</li></ul></div>
+    <div><p class="s">PyTorch, OpenCV, ONNX Runtime, FastAPI, Electron, React</p><p style="margin-top:12px"><a href="projects/spermnet.html"><b>Read the case study</b></a></p></div>
+  </article>
+  <article class="job">
+    <div><img src="img/algerie-telecom.webp" alt="Algérie Télécom logo"><p class="d">Aug. to Sept. 2025</p><p class="s">2 months, Batna</p></div>
+    <div><h3>Intern, predictive maintenance</h3><p>Algérie Télécom, access network maintenance centre</p>
+      <ul><li>Built a machine learning model for the predictive maintenance of the GPON fibre access network.</li><li>Followed the real-time supervision of copper and fibre access equipment at the national operator.</li><li>Documented the path of an incident, from automatic alarm to classification, escalation and resolution.</li></ul></div>
+    <div><p class="s">Machine learning, GPON fibre, network supervision, OSS/BSS</p></div>
+  </article>
+  <article class="job" style="border-bottom:1.5px solid var(--ink)">
+    <div><img src="img/sonelgaz.webp" alt="Sonelgaz logo"><p class="d">June to July 2025</p><p class="s">2 months, Batna</p></div>
+    <div><h3>Intern, AI agents</h3><p>Sonelgaz, national electricity and gas company, IT department</p>
+      <ul><li>Built AI agents with LangChain and Qwen.</li><li>Added retrieval (RAG) over the internal documentation of the company's information systems.</li><li>Mapped how a meter reading travels from the customer to billing and accounting.</li></ul></div>
+    <div><p class="s">LangChain, Qwen, RAG</p></div>
+  </article>
+</section>
+
+<style>
+.grp{padding:0 var(--g) 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.grp h3{font-size:clamp(24px,2.2vw,32px)}.grp p{color:var(--soft)}
+.pair+.grp{padding-top:clamp(40px,4.5vw,68px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto auto 1fr}
+.card{background:var(--c);color:var(--t,var(--ink));display:grid;grid-row:span 6;grid-template-rows:subgrid;gap:0;padding:clamp(20px,2.4vw,36px) clamp(20px,2.6vw,40px) clamp(28px,3vw,44px)}
+.card:first-child{padding-left:var(--g)}.card:last-child{padding-right:var(--g)}
+.vis{aspect-ratio:16/10;border-radius:6px;overflow:hidden;position:relative}
+.vis>img,.vis>video{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.vis canvas{width:100%;height:100%;display:block;background:#04061c}
+.card h4{font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;margin-top:24px}.card h4 a{text-decoration:none}.card h4 a:hover{text-decoration:underline;text-decoration-thickness:.05em}
+.card .say{font-size:19px;line-height:1.42;margin-top:12px;max-width:46ch}
+.card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px;padding-top:16px;border-top:1.5px solid currentColor}
+.card dt{font-size:clamp(26px,2.4vw,36px);line-height:1;letter-spacing:-.035em;font-weight:600;white-space:nowrap}.card dd{font-size:16px;line-height:1.35;margin-top:7px}
+.card .tools{font-size:16px;margin-top:20px}
+.card .links{margin-top:20px;align-content:start}
+.cka{display:grid;align-content:center;gap:18px;height:100%;padding:0 4%}.cka p{font-weight:600}.cka span{display:flex;justify-content:space-between;margin-bottom:6px}.cka b{font-weight:650}.cka u{display:block;height:clamp(28px,3.4vw,48px);background:var(--ink)}
+.ph{display:flex;gap:5%;height:100%;justify-content:center;align-items:flex-start}.ph img{width:27%;border-radius:14px}
+@media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.card{grid-row:auto;grid-template-rows:none;padding-inline:var(--g)!important}}
+.more{padding:clamp(40px,4.5vw,68px) var(--g) 0}.more h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:18px}
+.more li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) 100px;gap:6px 32px;padding:16px 0;border-top:1px solid var(--line)}.more b{font-size:19px;font-weight:600}
+@media(max-width:700px){.more li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects">
+  <div class="sec" style="padding-bottom:0"><h2>Projects</h2></div>
+  <div class="grp"><h3>Computer vision</h3><p>Detection, tracking and 3D, on real video</p></div>
+  <div class="pair">
+    <article class="card" style="--c:#1f2bd6;--t:#fff;--b:#1f2bd6">
+      <div class="vis"><canvas id="cells" role="img" aria-label="Simulated microscope field: moving cells are tracked and coloured by motility grade"></canvas></div>
+      <h4><a href="projects/spermnet.html">SpermNet</a></h4>
+      <p class="say">Finds and tracks every cell in microscope video, over a thousand per frame in dense samples, and grades how it moves on a PC without a GPU.</p>
+      <dl><div><dt>42× faster</dt><dd>4.6 s per clip, down from 195 s</dd></div><div><dt>0.769 F1</dt><dd>detection, against 0.690 for YOLO11m</dd></div></dl>
+      <p class="tools">PyTorch, OpenCV, ONNX Runtime, FastAPI, Electron<br>Above: simulated cells, graded live with the project's rule</p>
+      <div class="links"><a class="btn on" href="projects/spermnet.html">Case study</a><a class="btn" href="papers/spermnet.pdf">Paper</a></div>
+    </article>
+    <article class="card" style="--c:#ff72b0">
+      <div class="vis"><video data-loop loop muted playsinline controls preload="none" poster="media/football-3d-poster.webp" src="media/football-3d.mp4" aria-label="Ten seconds of a football match rebuilt in 3D"></video></div>
+      <h4><a href="projects/football-3d.html">Football 3D</a></h4>
+      <p class="say">Rebuilds a real match in 3D from six fixed cameras: full bodies, a ball that follows physics, and match statistics.</p>
+      <dl><div><dt>8.9 cm</dt><dd>median error in a camera view kept hidden</dd></div><div><dt>25 people</dt><dd>tracked across the cameras, one identity each</dd></div></dl>
+      <p class="tools">PyTorch, YOLO26, RTMPose, ONNX Runtime, SciPy, C<br>Above: ten seconds of a real match, reconstructed</p>
+      <div class="links"><a class="btn on" href="projects/football-3d.html">Case study</a><a class="btn" href="papers/football-3d.pdf">Paper</a></div>
+    </article>
+  </div>
+  <div class="grp"><h3>LLMs and agents</h3><p>Answers with sources, and agents that prove their work</p></div>
+  <div class="pair">
+    <article class="card" style="--c:#2b94fb">
+      <div class="vis"><img src="img/aerotrace-ask.webp" alt="AeroTrace answering a question about bird strikes with the paragraph it used"></div>
+      <h4><a href="projects/aerotrace.html">AeroTrace</a></h4>
+      <p class="say">Answers questions about aircraft certification with the exact paragraph of the regulation, and says so when the rules are silent.</p>
+      <dl><div><dt>91%</dt><dd>of questions with the right paragraph in the first five results</dd></div><div><dt>Live</dt><dd>on Azure, with an agent and private documents</dd></div></dl>
+      <p class="tools">LangGraph, FastAPI, PostgreSQL, vLLM, Terraform, Azure</p>
+      <div class="links"><a class="btn on" href="projects/aerotrace.html">Case study</a><a class="btn" href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Live site</a><a class="btn" href="papers/aerotrace.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/aerotrace">Code</a></div>
+    </article>
+    <article class="card" style="--c:#ff4a24">
+      <div class="vis"><img src="img/oge-overview.webp" alt="Engineering console showing which requirements of a code base are tested"></div>
+      <h4><a href="projects/oge.html">On-premise GenAI</a></h4>
+      <p class="say">An LLM platform a team runs on its own GPUs. Its agent writes missing unit tests and proves them, on NASA's open-source F´ flight software.</p>
+      <dl><div><dt>21 of 28</dt><dd>untested requirements now have a verified test</dd></div><div><dt>0.609 MAP</dt><dd>linking requirements to tests, against 0.488 for BM25</dd></div></dl>
+      <p class="tools">LangGraph, MCP, vLLM, llama.cpp, Neo4j, Docker, Jenkins</p>
+      <div class="links"><a class="btn on" href="projects/oge.html">Case study</a><a class="btn" href="https://djihad-elhak.github.io/onprem-genai-embedded/">Live demo</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded">Code</a></div>
+    </article>
+  </div>
+  <div class="grp"><h3>Small and on-device models</h3><p>Compression, and inference on a phone</p></div>
+  <div class="pair">
+    <article class="card" style="--c:#ffca0f">
+      <div class="vis"><div class="cka"><p>Similarity between student and teacher on images (CKA)</p><div><span>Before distillation<b>0.48</b></span><u style="width:48%"></u></div><div><span>After distillation<b>0.92</b></span><u style="width:92%"></u></div></div></div>
+      <h4><a href="projects/kd-vlm.html">VLM distillation</a></h4>
+      <p class="say">Distils a 7B vision-language model into a 3B one that answers questions about images. Team of 4, supervised by Pr Popescu.</p>
+      <dl><div><dt>96.8%</dt><dd>of the teacher's accuracy kept</dd></div><div><dt>2.3× fewer</dt><dd>parameters than the teacher</dd></div></dl>
+      <p class="tools">PyTorch, Hugging Face, LoRA, GQA, Kaggle GPUs</p>
+      <div class="links"><a class="btn on" href="projects/kd-vlm.html">Case study</a><a class="btn" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a></div>
+    </article>
+    <article class="card" style="--c:#21bf5f">
+      <div class="vis"><div class="ph"><img src="img/trashgo-scan.webp" alt="TrashGo recognising a plastic bottle at 92%"><img src="img/trashgo-home.webp" alt="TrashGo home screen"><img src="img/trashgo-map.webp" alt="TrashGo map of nearby claims"></div></div>
+      <h4><a href="projects/trashgo.html">TrashGo</a></h4>
+      <p class="say">Compares a Vision Transformer with three CNNs on real landfill photos, then puts waste sorting in a phone app that classifies offline.</p>
+      <dl><div><dt>93.86% F1</dt><dd>macro average for the best model, ViT-B/16</dd></div><div><dt>On device</dt><dd>no network needed to classify a photo</dd></div></dl>
+      <p class="tools">PyTorch, ONNX Runtime, Flutter, Firebase</p>
+      <div class="links"><a class="btn on" href="projects/trashgo.html">Case study</a><a class="btn" href="https://github.com/djihad-elhak/waste-net">Code</a></div>
+    </article>
+  </div>
+  <div class="more"><h3>Also built</h3><ul>
+    <li><b>Commercia</b><span>Founder. An e-commerce platform for Algerian sellers, incubated at ESTIN Up.</span><span>Startup</span></li>
+    <li><b>DZ-Tabib</b><span>Backend of a doctor appointment platform: search by distance, video visits, onboarding from the ID card.</span><a href="projects/dz-tabib.html">Case study</a></li>
+    <li><b>AutoCare</b><span>Backend for a car workshop: bookings, repair tracking and status emails.</span><a href="projects/autocare.html">Case study</a></li>
+    <li><b>CROUS monitor</b><span>Watches student housing and sends a Telegram alert when a room appears.</span><a href="https://github.com/djihad-elhak/crous">Code</a></li>
+  </ul></div>
+</section>
+
+<style>
+.papers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,40px)}
+.papers a{text-decoration:none;display:grid;gap:14px;align-content:start}
+.papers div{background:var(--c);padding:11% 14% 0;overflow:hidden;aspect-ratio:1}.papers img{width:100%}
+.papers a:hover b{text-decoration:underline}.papers b{font-size:18px;line-height:1.3;font-weight:600}
+@media(max-width:900px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.papers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="papers">
+  <h2>Papers</h2>
+  <div class="papers">
+    <a style="--c:#1f2bd6" href="papers/spermnet.pdf"><div><img src="img/paper-spermnet.webp" alt="First page of the SpermNet paper"></div><b>SpermNet: CPU-only detection, tracking and kinematic grading of human sperm motility</b></a>
+    <a style="--c:#ff72b0" href="papers/football-3d.pdf"><div><img src="img/paper-football.webp" alt="First page of the Football 3D paper"></div><b>Touch or bounce? Physics-constrained 3D reconstruction of football players and ball from six fixed cameras</b></a>
+    <a style="--c:#2b94fb" href="papers/aerotrace.pdf"><div><img src="img/paper-aerotrace.webp" alt="First page of the AeroTrace paper"></div><b>AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations</b></a>
+    <a style="--c:#ff4a24" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf"><div><img src="img/paper-oge.webp" alt="First page of the on-premise LLM paper"></div><b>On-premises LLM assistance for embedded flight software</b></a>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.sk div{border-top:1.5px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}.sk h3{font-size:22px}.sk p:last-child{color:var(--soft);font-size:16px;margin-top:auto}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="skills">
+  <h2>Skills</h2>
+  <div class="sk">
+    <div><h3>Computer vision</h3><p>PyTorch, OpenCV, detection, tracking, pose, 3D reconstruction, Vision Transformers, ONNX</p><p>Used in <a href="projects/spermnet.html">SpermNet</a>, <a href="projects/football-3d.html">Football 3D</a></p></div>
+    <div><h3>LLMs and agents</h3><p>RAG, LangGraph, LangChain, MCP, vLLM, llama.cpp, quantization, LLM evaluation</p><p>Used in <a href="projects/aerotrace.html">AeroTrace</a>, <a href="projects/oge.html">On-premise GenAI</a></p></div>
+    <div><h3>Production</h3><p>FastAPI, Docker, Terraform, Azure, GitHub Actions, Jenkins, MLflow, React</p><p>Used in <a href="projects/aerotrace.html">AeroTrace</a>, <a href="projects/oge.html">On-premise GenAI</a></p></div>
+    <div><h3>Data</h3><p>Python, SQL, PostgreSQL, Neo4j, Talend, pandas, cross-validation, statistical testing</p><p>Used in <a href="projects/oge.html">On-premise GenAI</a>, <a href="projects/spermnet.html">SpermNet</a></p></div>
+  </div>
+</section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,5vw,72px);margin-bottom:clamp(56px,6.5vw,100px)}
+.edu>img{width:100%;border-radius:6px}
+.sch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}.sch img{height:44px;width:auto;margin-bottom:16px}.sch b{display:block;font-size:21px;line-height:1.25;font-weight:600;margin-bottom:6px}.sch span{color:var(--soft)}
+.ex{margin-top:32px}.ex div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line)}.ex dt{font-weight:600}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}.edu>img{max-width:220px}}@media(max-width:480px){.sch{grid-template-columns:minmax(0,1fr)}.ex div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="sec" id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <img src="img/portrait.webp" alt="Portrait of Djoud El Hak Belkhir">
+    <div>
+      <div class="sch">
+        <div><img src="img/paris-saclay.webp" alt="Université Paris-Saclay logo"><b>M2 Data, Knowledge and Hybrid AI</b><span>Université Paris-Saclay, 2026 to 2027</span></div>
+        <div><img src="img/estin.webp" alt="ESTIN logo"><b>Engineering cycle, AI and data science</b><span>ESTIN, Béjaïa, 2024 to 2026, after the preparatory cycle in mathematics and computer science, 2022 to 2024. Ranked 4th to 6th every year.</span></div>
+      </div>
+      <dl class="ex"><div><dt>Languages</dt><dd>French (C1), English (fluent), Arabic (native)</dd></div><div><dt>Leadership</dt><dd>Head of the technical department, School of AI club, Béjaïa, since September 2024</dd></div></dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot" id="contact">
+  <h2>Have an internship for early 2027?</h2><p>I am available from late February, ideally from March. I answer in French or English.</p>
+  <a class="mail" href="mailto:djoudelhak@gmail.com">djoudelhak@gmail.com</a>
+  <div class="links"><button class="btn on" id="copy" style="font:600 17px Host,sans-serif;cursor:pointer">Copy the address</button><a class="btn" href="https://www.linkedin.com/in/djoud-el-hak-belkhir-055977223/">LinkedIn</a><a class="btn" href="https://github.com/djihad-elhak">GitHub</a><a class="btn" href="https://www.kaggle.com/djihadelhakbelkhir">Kaggle</a></div>
+</footer>
+<script>
+document.getElementById('strips').innerHTML=[
+['spermnet','micro','SpermNet','Medical vision','42× faster','on a PC without a GPU','#1f2bd6','50% 40%','w'],
+['football-3d','ball','Football 3D','3D vision','8.9 cm','median error, hidden view','#ff72b0','50% 48%'],
+['aerotrace','plane','AeroTrace','RAG for aviation','91%','right rule in the top five','#2b94fb','34% 46%'],
+['oge','sat','On-premise GenAI','Agents for flight code','21 of 28','test gaps closed','#ff4a24','47% 52%'],
+['kd-vlm','spheres','VLM distillation','Model compression','96.8%','accuracy kept, 7B to 3B','#ffca0f','46% 60%'],
+['trashgo','bottle','TrashGo','On-device vision','93.86% F1','on real landfill photos','#21bf5f','50% 46%'],
+].map(p=>`<a class="${p[8]||''}" style="--c:${p[6]}" href="projects/${p[0]}.html"><img src="img/${p[1]}.webp" alt="" style="object-position:${p[7]}"><span><b>${p[2]}</b>${p[3]}</span><div><strong>${p[4]}</strong>${p[5]}</div></a>`).join('');
+</script>
+<script src="js/cells.js"></script><script src="js/site.js"></script>
+</body>
+</html>
