@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>VLM distillation, Djoud El Hak Belkhir</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Feature distillation from MobileVLM V2 7B to 3B on GQA, evaluated with bootstrap tests, calibration and CKA.">
+<meta name="description" content="Three ways to distil MobileVLM V2 7B into a 3B model, compared on GQA under one protocol. My part: feature distillation and the data splits.">
 <meta property="og:title" content="VLM distillation, Djoud El Hak Belkhir">
-<meta property="og:description" content="Feature distillation from MobileVLM V2 7B to 3B on GQA, evaluated with bootstrap tests, calibration and CKA.">
+<meta property="og:description" content="Three ways to distil MobileVLM V2 7B into a 3B model, compared on GQA under one protocol. My part: feature distillation and the data splits.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://djoud-belkhir.github.io/projects/kd-vlm.html">
 <meta property="og:image" content="https://djoud-belkhir.github.io/og.jpg">
@@ -24,18 +24,18 @@
   <div class="txt">
     <a class="back" href="../index.html#projects">All projects</a>
     <h1>Feature distillation of a mobile vision-language model</h1>
-    <p class="standfirst">Distilling MobileVLM V2 7B into its 3B sibling: the student keeps 96.8% of the teacher's accuracy with 2.3 times fewer parameters, and its visual representations move from 0.48 to 0.92 CKA with the teacher.</p>
-    <div class="links"><a class="btn on" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a><a class="btn" href="https://www.kaggle.com/datasets/djihadelhakbelkhir/kd-vlm-continue">Results and model on Kaggle</a></div>
+    <p class="standfirst">Can a 7B vision-language model teach a 3B one? Our team compared three ways to distil MobileVLM V2, under one protocol, on questions about images. The 3B model keeps 97.5% of the teacher's test accuracy with 42.7% of its parameters, and answers 1.76 times faster. I built the feature distillation.</p>
+    <div class="links"><a class="btn on" href="../papers/kd-mobilevlm.pdf">Paper (PDF)</a><a class="btn" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a><a class="btn" href="https://www.kaggle.com/datasets/djihadelhakbelkhir/kd-vlm-continue">Results and model on Kaggle</a></div>
     <dl class="factsheet">
   <div><dt>Context</dt><dd>Team of 4, Frugal AI course, supervised by Pr Popescu</dd></div>
   <div><dt>Period</dt><dd>2026</dd></div>
-  <div><dt>My part</dt><dd>Feature distillation, training and analysis</dd></div>
+  <div><dt>My part</dt><dd>Data splits, feature distillation, survey of vision-language models</dd></div>
   <div><dt>Stack</dt><dd>PyTorch, Hugging Face, LoRA, GQA, Kaggle 2× T4</dd></div>
 </dl>
   </div>
 </section>
 <div class="wrap lay">
-<nav class="toc" aria-label="On this page"><a href="#sc01">Method</a><a href="#sc02">Results</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#sc01">Method</a><a href="#sc02">Results</a><a href="#sc03">Team</a></nav>
 <div class="col">
 <div class="wrap">
 
@@ -46,7 +46,12 @@
   </div>
   <div class="chapter-body">
 
-<p>In a team project on knowledge distillation for mobile vision-language models, we compressed MobileVLM V2 7B into its 3B sibling. My part was <b>feature distillation</b>: the student learns to answer GQA questions and to reproduce the teacher's hidden states, both at the answer position and on the visual tokens.</p>
+<p>Papers usually judge distillation with one accuracy number on one benchmark. We compared three teacher signals on GQA, against the untouched 3B model and against a control trained on the correct answers only.</p>
+<ul class="ticks">
+  <li><b>Response distillation:</b> the student learns the teacher's answers.</li>
+  <li><b>Relation distillation:</b> it learns how the teacher relates words to image regions.</li>
+  <li><b>Feature distillation, my part:</b> it learns to answer and to reproduce the teacher's hidden states, at the answer position and on the visual tokens.</li>
+</ul>
 <figure class="diagram">
   <div class="scroll" tabindex="0" role="region" aria-label="Feature distillation set-up: frozen teacher, LoRA student, adapter and losses, scrolls sideways on small screens">
     <svg viewBox="0 0 1140 318" role="img" aria-labelledby="dg7-t">
@@ -96,12 +101,12 @@
 <polyline class="dg-e" points="961,262 985,262 985,215 1009,215" marker-end="url(#dg7-a)"/>
     </svg>
   </div>
-  <figcaption><span class="fig">Fig. 1</span> Run D_qv: both signals, one epoch, 90,561 questions, 5,661 steps on Kaggle's 2× T4. The adapter is dropped after training; the result is a standalone fp16 model.</figcaption>
+  <figcaption><span class="fig">Fig. 1</span> Feature distillation, trained for one epoch on 90,561 questions (5,661 steps). The adapters are dropped after training and leave nothing extra to run.</figcaption>
 </figure>
 <ul class="ticks">
-  <li>GQA sample built image-disjoint with seed 42: 20,000 training images, 1,000 for development, 398 for testdev.</li>
-  <li>Teacher states are computed once and cached, so the 7B model never sits in memory during student training.</li>
-  <li>Training ran past Kaggle's 12-hour limit, so it is checkpointed and resumed in a second notebook that also evaluates and exports the merged model.</li>
+  <li>I built the data splits by image, so no image is shared between training, dev (1,000 images) and testdev (398 images).</li>
+  <li>The teacher's features are computed once and cached (6.7 GB), because both models do not fit together on one T4 GPU.</li>
+  <li>Training spanned two Kaggle sessions because of the 12-hour limit, resumed from a checkpoint with the same data order.</li>
 </ul>
 
   </div>
@@ -113,29 +118,50 @@
   <div class="chapter-body">
 
 <div class="table-scroll" tabindex="0"><table class="results wide">
-<caption>GQA dev, 13,174 questions</caption>
-<thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th></tr></thead>
+<caption>Accuracy on GQA (dev: 13,174 questions, testdev: 12,578)</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Learns from</th><th scope="col">Dev</th><th scope="col">Testdev</th></tr></thead>
 <tbody>
-<tr><th scope="row">Teacher, 7B</th><td>71.67%</td></tr>
-<tr><th scope="row">Student 3B, zero-shot</th><td>69.33%</td></tr>
-<tr class="hl"><th scope="row">Student 3B, feature distillation</th><td>69.41%</td></tr>
+<tr><th scope="row">Teacher, 7B</th><td>reference</td><td>71.63%</td><td>62.61%</td></tr>
+<tr><th scope="row">Initial student, 3B</th><td>nothing added</td><td>69.34%</td><td>61.03%</td></tr>
+<tr><th scope="row">Control, 3B</th><td>correct answers only</td><td>69.17%</td><td>60.86%</td></tr>
+<tr><th scope="row">Relation distillation</th><td>text and image relations</td><td>69.40%</td><td>60.67%</td></tr>
+<tr><th scope="row">Response distillation</th><td>teacher's answers</td><td>69.90%</td><td>60.96%</td></tr>
+<tr class="hl"><th scope="row">Feature distillation (mine)</th><td>teacher's hidden states</td><td>69.49%</td><td>60.76%</td></tr>
 </tbody></table></div>
-<p>The student keeps 96.8% of the teacher's accuracy with 2.3 times fewer parameters, 2.5 times fewer FLOPs and about 1.9 times lower latency.</p>
-<div class="bars" role="group" aria-label="CKA similarity with the teacher, before → after distillation">
-<p class="bars-title">CKA similarity with the teacher, before → after distillation</p>
-<div class="row"><span>Visual tokens, before</span><span class="track" aria-hidden="true"><span class="fill" style="width:48.0%"></span></span><span class="val">0.48</span></div>
-<div class="row hl"><span>Visual tokens, after</span><span class="track" aria-hidden="true"><span class="fill" style="width:92.0%"></span></span><span class="val">0.92</span></div>
-<div class="row"><span>Answer position, before</span><span class="track" aria-hidden="true"><span class="fill" style="width:74.0%"></span></span><span class="val">0.74</span></div>
-<div class="row hl"><span>Answer position, after</span><span class="track" aria-hidden="true"><span class="fill" style="width:82.0%"></span></span><span class="val">0.82</span></div>
-</div>
-<p class="pull">Feature distillation clearly aligned the representations. It did not significantly change accuracy, and I report that as it is.</p>
+<p class="note">One seed, no significance test. Feature distillation trained on 90,561 questions, the other students on 26,155, so the budgets are not matched.</p>
 <ul class="ticks">
-  <li>Accuracy change against the zero-shot student: +0.08 points, 95% CI [−0.50, +0.72] by paired bootstrap.</li>
-  <li>Calibration got slightly worse: expected calibration error 0.034 → 0.042.</li>
-  <li>The cross-entropy-only control has not been run yet, so the effect of the teacher signal itself is not isolated.</li>
-  <li>The analysis also covers accuracy by question type, answer type and frequency, teacher–student agreement, accuracy-coverage, efficiency and qualitative disagreements.</li>
+  <li><b>The small model is already strong.</b> Before any distillation, the 3B model keeps 96.8% of the teacher's accuracy on dev and 97.5% on testdev, at 162.64 ms per question against 286.53 ms.</li>
+  <li><b>On dev, all three methods beat the control.</b> Response distillation gains the most: 0.56 points over the initial student.</li>
+  <li><b>On testdev, no trained student beats the initial one.</b> The changes go from −0.07 to −0.36 points.</li>
 </ul>
-<p class="links-row"><a href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a><a href="https://www.kaggle.com/datasets/djihadelhakbelkhir/kd-vlm-continue">Results and model on Kaggle</a></p>
+<p class="pull">The benefits of distillation are easy to overstate when you look at one number on one split.</p>
+<div class="bars" role="group" aria-label="Share of the teacher's hidden states explained by my student during training">
+<p class="bars-title">How much of the teacher's hidden states my student explains, on training data</p>
+<div class="row hl"><span>Answer position</span><span class="track" aria-hidden="true"><span class="fill" style="width:75%"></span></span><span class="val">about 75%</span></div>
+<div class="row hl"><span>Visual tokens</span><span class="track" aria-hidden="true"><span class="fill" style="width:67%"></span></span><span class="val">about 67%</span></div>
+</div>
+<h3>Why the gain is small</h3>
+<ul class="ticks">
+  <li>The gap between the two models is only 1.6 to 2.3 points, which limits what a student can recover.</li>
+  <li>Both models belong to the same family and were trained on similar data.</li>
+  <li>The budget was small: one epoch, one seed, and LoRA adapters only.</li>
+</ul>
+<p class="links-row"><a href="../papers/kd-mobilevlm.pdf">Paper (14 pages)</a><a href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a><a href="https://www.kaggle.com/datasets/djihadelhakbelkhir/kd-vlm-continue">Results and model on Kaggle</a></p>
+
+  </div>
+</section>
+<section class="chapter" id="sc03" aria-labelledby="c03">
+  <div class="section-head">
+    <h2 id="c03">Team</h2>
+  </div>
+  <div class="chapter-body">
+<ul class="ticks">
+  <li><b>Djoud El Hak Belkhir:</b> data splits, feature distillation, survey of vision-language models.</li>
+  <li><b>Muzna Farooq:</b> relation distillation, analysis of accuracy, latency and memory.</li>
+  <li><b>Zineb Hadri:</b> response distillation, quantitative and qualitative analysis.</li>
+  <li><b>Hiba Kharfasse:</b> evaluation of the teacher and the initial student, and the control.</li>
+</ul>
+<p>M2 DKAI, Université Paris-Saclay, supervised by Pr Popescu.</p>
 
   </div>
 </section>

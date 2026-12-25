@@ -102,7 +102,7 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
 .card dt{font-size:clamp(26px,2.4vw,36px);line-height:1;letter-spacing:-.035em;font-weight:600;white-space:nowrap}.card dd{font-size:16px;line-height:1.35;margin-top:7px}
 .card .tools{font-size:16px;margin-top:20px}
 .card .links{margin-top:20px;align-content:start}
-.cka{display:grid;align-content:center;gap:18px;height:100%;padding:0 4%}.cka p{font-weight:600}.cka span{display:flex;justify-content:space-between;margin-bottom:6px}.cka b{font-weight:650}.cka u{display:block;height:clamp(28px,3.4vw,48px);background:var(--ink)}
+.cka{display:grid;align-content:center;gap:18px;height:100%;padding:0 4%}.cka p{font-weight:600}.cka span{display:flex;justify-content:space-between;margin-bottom:6px}.cka b{font-weight:650}.cka u{display:block;height:clamp(20px,2.2vw,32px);background:var(--ink)}
 .ph{display:flex;gap:5%;height:100%;justify-content:center;align-items:flex-start}.ph img{width:27%;border-radius:14px}
 @media(max-width:860px){.pair{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.card{grid-row:auto;grid-template-rows:none;padding-inline:var(--g)!important}}
 .more{padding:clamp(40px,4.5vw,68px) var(--g) 0}.more h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:18px}
@@ -152,12 +152,12 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
   <div class="grp"><h3>Small and on-device models</h3><p>Compression, and inference on a phone</p></div>
   <div class="pair">
     <article class="card" style="--c:#ffca0f">
-      <div class="vis"><div class="cka"><p>Similarity between student and teacher on images (CKA)</p><div><span>Before distillation<b>0.48</b></span><u style="width:48%"></u></div><div><span>After distillation<b>0.92</b></span><u style="width:92%"></u></div></div></div>
+      <div class="vis"><div class="cka"><p>What the 3B model needs and keeps, compared with the 7B</p><div><span>Accuracy<b>97.5%</b></span><u style="width:97.5%"></u></div><div><span>Time per question<b>57%</b></span><u style="width:57%"></u></div><div><span>Parameters<b>42.7%</b></span><u style="width:42.7%"></u></div></div></div>
       <h4><a href="projects/kd-vlm.html">VLM distillation</a></h4>
-      <p class="say">Distils a 7B vision-language model into a 3B one that answers questions about images. Team of 4, supervised by Pr Popescu.</p>
-      <dl><div><dt>96.8%</dt><dd>of the teacher's accuracy kept</dd></div><div><dt>2.3× fewer</dt><dd>parameters than the teacher</dd></div></dl>
+      <p class="say">Compares three ways to distil a 7B vision-language model into a 3B one. I built the feature distillation, in a team of 4 supervised by Pr Popescu.</p>
+      <dl><div><dt>97.5%</dt><dd>of the 7B model's test accuracy kept by the 3B</dd></div><div><dt>1.76× faster</dt><dd>with less than half the parameters</dd></div></dl>
       <p class="tools">PyTorch, Hugging Face, LoRA, GQA, Kaggle GPUs</p>
-      <div class="links"><a class="btn on" href="projects/kd-vlm.html">Case study</a><a class="btn" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a></div>
+      <div class="links"><a class="btn on" href="projects/kd-vlm.html">Case study</a><a class="btn" href="papers/kd-mobilevlm.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a></div>
     </article>
     <article class="card" style="--c:#21bf5f">
       <div class="vis"><div class="ph"><img src="img/trashgo-scan.webp" alt="TrashGo recognising a plastic bottle at 92%"><img src="img/trashgo-home.webp" alt="TrashGo home screen"><img src="img/trashgo-map.webp" alt="TrashGo map of nearby claims"></div></div>
@@ -177,11 +177,11 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
 </section>
 
 <style>
-.papers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.6vw,40px)}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2.6vw,40px)}
 .papers a{text-decoration:none;display:grid;gap:14px;align-content:start}
-.papers div{background:var(--c);padding:11% 14% 0;overflow:hidden;aspect-ratio:1}.papers img{width:100%}
-.papers a:hover b{text-decoration:underline}.papers b{font-size:18px;line-height:1.3;font-weight:600}
-@media(max-width:1200px){.papers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.papers{grid-template-columns:minmax(0,1fr)}}
+.papers div{background:var(--c);padding:11% 14% 0;overflow:hidden;aspect-ratio:3/2}.papers img{width:100%}
+.papers a:hover b{text-decoration:underline}.papers span{color:var(--soft);font-size:16px;margin-top:-8px}.papers b{font-size:18px;line-height:1.3;font-weight:600}
+@media(max-width:760px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.papers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="papers">
   <h2>Papers</h2>
@@ -190,6 +190,7 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
     <a style="--c:#ff72b0" href="papers/football-3d.pdf"><div><img src="img/paper-football.webp" alt="First page of the Football 3D paper"></div><b>Touch or bounce? Physics-constrained 3D reconstruction of football players and ball from six fixed cameras</b></a>
     <a style="--c:#2b94fb" href="papers/aerotrace.pdf"><div><img src="img/paper-aerotrace.webp" alt="First page of the AeroTrace paper"></div><b>AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations</b></a>
     <a style="--c:#ff4a24" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf"><div><img src="img/paper-oge.webp" alt="First page of the on-premise LLM paper"></div><b>On-premises LLM assistance for embedded flight software</b></a>
+    <a style="--c:#ffca0f" href="papers/kd-mobilevlm.pdf"><div><img src="img/paper-kd.webp" alt="First page of the distillation paper"></div><b>Pros and cons of knowledge distillation in foundation models from an evaluation perspective</b><span>Team paper, 4 authors</span></a>
     <a style="--c:#21bf5f" href="papers/vit-realwaste.pdf"><div><img src="img/paper-vit-realwaste.webp" alt="First page of the ViT-RealWaste paper"></div><b>ViT-RealWaste: a leakage-aware benchmark of a Vision Transformer against CNNs for landfill waste classification</b></a>
   </div>
 </section>
@@ -241,7 +242,7 @@ document.getElementById('strips').innerHTML=[
 ['football-3d','ball','Football 3D','3D vision','8.9 cm','median error, hidden view','#ff72b0','50% 48%'],
 ['aerotrace','plane','AeroTrace','RAG for aviation','91%','right rule in the top five','#2b94fb','34% 46%'],
 ['oge','sat','On-premise GenAI','Agents for flight code','21 of 28','test gaps closed','#ff4a24','47% 52%'],
-['kd-vlm','spheres','VLM distillation','Model compression','96.8%','accuracy kept, 7B to 3B','#ffca0f','46% 60%'],
+['kd-vlm','spheres','VLM distillation','Model compression','97.5%','accuracy kept, 7B to 3B','#ffca0f','46% 60%'],
 ['trashgo','bottle','TrashGo','On-device vision','93.86% F1','on real landfill photos','#21bf5f','50% 46%'],
 ].map(p=>`<a class="${p[8]||''}" style="--c:${p[6]}" href="projects/${p[0]}.html"><img src="img/${p[1]}.webp" alt="" style="object-position:${p[7]}"><span><b>${p[2]}</b>${p[3]}</span><div><strong>${p[4]}</strong>${p[5]}</div></a>`).join('');
 </script>
