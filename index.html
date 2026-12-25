@@ -20,7 +20,7 @@
 </head>
 <body>
 <a class="skip" href="#experience">Skip to content</a>
-<header class="nav"><b><a class="k" href="#top">Djoud El Hak Belkhir</a></b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></header>
+<header class="nav"><b><a class="k" href="#top">Djoud El Hak Belkhir</a></b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Reports</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></header>
 <main id="top">
 
 <style>
@@ -70,20 +70,20 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
   <article class="job" style="--k:#1f2bd6">
     <div><img src="img/cerist.webp" alt="CERIST logo"><p class="d">Sept. 2025 to Feb. 2026</p><p class="s">6 months, Algiers</p></div>
     <div><h3>AI engineer intern, computer vision</h3><p>CERIST, national research centre</p>
-      <ul><li>Built a computer vision system that detects and tracks sperm cells in microscope videos and measures their motility.</li><li>Cut the analysis of a clip from <b>195 s to 4.6 s</b> on two CPU cores, with a detector <b>53 times smaller</b> than YOLO11m.</li><li>Shipped it in a desktop application with calibration, graded reports and an audit trail, and wrote the paper.</li></ul></div>
+      <ul><li>Built a computer vision system that detects and tracks sperm cells in microscope videos and measures their motility.</li><li>Cut the analysis of a clip from <b>195 s to 4.6 s</b> on two CPU cores, with a detector <b>53 times smaller</b> than YOLO11m.</li><li>Shipped it in a desktop application with calibration, graded reports and an audit trail, and wrote the report.</li></ul></div>
     <div><p class="s">PyTorch, OpenCV, ONNX Runtime, FastAPI, Electron, React</p><p style="margin-top:12px"><a href="projects/spermnet.html"><b>Read the case study</b></a></p></div>
   </article>
   <article class="job">
     <div><img src="img/algerie-telecom.webp" alt="Algérie Télécom logo"><p class="d">Aug. to Sept. 2025</p><p class="s">2 months, Batna</p></div>
-    <div><h3>Intern, predictive maintenance</h3><p>Algérie Télécom, access network maintenance centre</p>
-      <ul><li>Built a machine learning model for the predictive maintenance of the GPON fibre access network.</li><li>Followed the real-time supervision of copper and fibre access equipment at the national operator.</li><li>Documented the path of an incident, from automatic alarm to classification, escalation and resolution.</li></ul></div>
-    <div><p class="s">Machine learning, GPON fibre, network supervision, OSS/BSS</p></div>
+    <div><h3>Intern, network operations and support systems</h3><p>Algérie Télécom, access network maintenance centre</p>
+      <ul><li>Studied the systems that run the operator: customer database, billing, orders and network inventory.</li><li>Followed the real-time supervision of copper and fibre access equipment at the national operator.</li><li>Documented the path of an incident, from automatic alarm to classification, escalation and resolution.</li></ul></div>
+    <div><p class="s">OSS/BSS, CRM data, network supervision, GPON fibre</p></div>
   </article>
   <article class="job" style="border-bottom:1.5px solid var(--ink)">
     <div><img src="img/sonelgaz.webp" alt="Sonelgaz logo"><p class="d">June to July 2025</p><p class="s">2 months, Batna</p></div>
-    <div><h3>Intern, AI agents</h3><p>Sonelgaz, national electricity and gas company, IT department</p>
-      <ul><li>Built AI agents with LangChain and Qwen.</li><li>Added retrieval (RAG) over the internal documentation of the company's information systems.</li><li>Mapped how a meter reading travels from the customer to billing and accounting.</li></ul></div>
-    <div><p class="s">LangChain, Qwen, RAG</p></div>
+    <div><h3>Intern, information systems and IT infrastructure</h3><p>Sonelgaz, national electricity and gas company, IT department</p>
+      <ul><li>Mapped how a meter reading travels from the customer to billing and accounting.</li><li>Designed, as a study in a team of 2, an architecture that connects these systems through a data warehouse and an event bus.</li><li>Tested network failover in an offline lab: tuned timers cut the interruption after a silent failure from 36.6 s to 3.0 s.</li></ul></div>
+    <div><p class="s">PostgreSQL, data warehouse, Kafka (design), Linux, OSPF</p></div>
   </article>
 </section>
 
@@ -119,7 +119,7 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
       <p class="say">Finds and tracks every cell in microscope video, over a thousand per frame in dense samples, and grades how it moves on a PC without a GPU.</p>
       <dl><div><dt>42× faster</dt><dd>4.6 s per clip, down from 195 s</dd></div><div><dt>0.769 F1</dt><dd>detection, against 0.690 for YOLO11m</dd></div></dl>
       <p class="tools">PyTorch, OpenCV, ONNX Runtime, FastAPI, Electron<br>Above: simulated cells, graded live with the project's rule</p>
-      <div class="links"><a class="btn on" href="projects/spermnet.html">Case study</a><a class="btn" href="papers/spermnet.pdf">Paper</a></div>
+      <div class="links"><a class="btn on" href="projects/spermnet.html">Case study</a><a class="btn" href="papers/spermnet.pdf">Report</a></div>
     </article>
     <article class="card" style="--c:#ff72b0">
       <div class="vis"><video data-loop loop muted playsinline controls preload="none" poster="media/football-3d-poster.webp" src="media/football-3d.mp4" aria-label="Ten seconds of a football match rebuilt in 3D"></video></div>
@@ -127,7 +127,7 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
       <p class="say">Rebuilds a real match in 3D from six fixed cameras: full bodies, a ball that follows physics, and match statistics.</p>
       <dl><div><dt>8.9 cm</dt><dd>median error in a camera view kept hidden</dd></div><div><dt>25 people</dt><dd>tracked across the cameras, one identity each</dd></div></dl>
       <p class="tools">PyTorch, YOLO26, RTMPose, ONNX Runtime, SciPy, C<br>Above: ten seconds of a real match, reconstructed</p>
-      <div class="links"><a class="btn on" href="projects/football-3d.html">Case study</a><a class="btn" href="papers/football-3d.pdf">Paper</a></div>
+      <div class="links"><a class="btn on" href="projects/football-3d.html">Case study</a><a class="btn" href="papers/football-3d.pdf">Report</a><a class="btn" href="https://github.com/djihad-elhak/football-3d">Code</a></div>
     </article>
   </div>
   <div class="grp"><h3>LLMs and agents</h3><p>Answers with sources, and agents that prove their work</p></div>
@@ -138,15 +138,15 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
       <p class="say">Answers questions about aircraft certification with the exact paragraph of the regulation, and says so when the rules are silent.</p>
       <dl><div><dt>91%</dt><dd>of questions with the right paragraph in the first five results</dd></div><div><dt>Live</dt><dd>on Azure, with an agent and private documents</dd></div></dl>
       <p class="tools">LangGraph, FastAPI, PostgreSQL, vLLM, Terraform, Azure</p>
-      <div class="links"><a class="btn on" href="projects/aerotrace.html">Case study</a><a class="btn" href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Live site</a><a class="btn" href="papers/aerotrace.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/aerotrace">Code</a></div>
+      <div class="links"><a class="btn on" href="projects/aerotrace.html">Case study</a><a class="btn" href="https://aerotrace.salmondune-c2fb5e72.germanywestcentral.azurecontainerapps.io/">Live site</a><a class="btn" href="papers/aerotrace.pdf">Report</a><a class="btn" href="https://github.com/djihad-elhak/aerotrace">Code</a></div>
     </article>
     <article class="card" style="--c:#ff4a24">
       <div class="vis"><img src="img/oge-overview.webp" alt="Engineering console showing which requirements of a code base are tested"></div>
       <h4><a href="projects/oge.html">On-premise GenAI</a></h4>
       <p class="say">An LLM platform a team runs on its own GPUs. Its agent writes missing unit tests and proves them, on NASA's open-source F´ flight software.</p>
-      <dl><div><dt>21 of 28</dt><dd>untested requirements now have a verified test</dd></div><div><dt>0.609 MAP</dt><dd>linking requirements to tests, against 0.488 for BM25</dd></div></dl>
+      <dl><div><dt>21 of 28</dt><dd>untested requirements got a test that passes every automatic check</dd></div><div><dt>0.609 MAP</dt><dd>linking requirements to tests, against 0.488 for BM25</dd></div></dl>
       <p class="tools">LangGraph, MCP, vLLM, llama.cpp, Neo4j, Docker, Jenkins</p>
-      <div class="links"><a class="btn on" href="projects/oge.html">Case study</a><a class="btn" href="https://djihad-elhak.github.io/onprem-genai-embedded/">Live demo</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded">Code</a></div>
+      <div class="links"><a class="btn on" href="projects/oge.html">Case study</a><a class="btn" href="https://djihad-elhak.github.io/onprem-genai-embedded/">Live demo</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf">Report</a><a class="btn" href="https://github.com/djihad-elhak/onprem-genai-embedded">Code</a></div>
     </article>
   </div>
   <div class="grp"><h3>Small and on-device models</h3><p>Compression, and inference on a phone</p></div>
@@ -155,17 +155,17 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
       <div class="vis"><div class="cka"><p>What the 3B model needs and keeps, compared with the 7B</p><div><span>Accuracy<b>97.5%</b></span><u style="width:97.5%"></u></div><div><span>Time per question<b>57%</b></span><u style="width:57%"></u></div><div><span>Parameters<b>42.7%</b></span><u style="width:42.7%"></u></div></div></div>
       <h4><a href="projects/kd-vlm.html">VLM distillation</a></h4>
       <p class="say">Compares three ways to distil a 7B vision-language model into a 3B one. I built the feature distillation, in a team of 4 supervised by Pr Popescu.</p>
-      <dl><div><dt>97.5%</dt><dd>of the 7B model's test accuracy kept by the 3B</dd></div><div><dt>1.76× faster</dt><dd>with less than half the parameters</dd></div></dl>
+      <dl><div><dt>3 methods</dt><dd>compared on 12,578 test questions</dd></div><div><dt>90,561</dt><dd>questions used to train my student</dd></div></dl>
       <p class="tools">PyTorch, Hugging Face, LoRA, GQA, Kaggle GPUs</p>
-      <div class="links"><a class="btn on" href="projects/kd-vlm.html">Case study</a><a class="btn" href="papers/kd-mobilevlm.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/Feature-Knowledge-Distilliation">Code</a></div>
+      <div class="links"><a class="btn on" href="projects/kd-vlm.html">Case study</a><a class="btn" href="papers/kd-mobilevlm.pdf">Paper</a></div>
     </article>
     <article class="card" style="--c:#21bf5f">
       <div class="vis"><div class="ph"><img src="img/trashgo-scan.webp" alt="TrashGo recognising a plastic bottle at 92%"><img src="img/trashgo-home.webp" alt="TrashGo home screen"><img src="img/trashgo-map.webp" alt="TrashGo map of nearby claims"></div></div>
       <h4><a href="projects/trashgo.html">TrashGo</a></h4>
-      <p class="say">Compares a Vision Transformer with three CNNs on real landfill photos, then puts waste sorting in a phone app that classifies offline.</p>
+      <p class="say">Compares a Vision Transformer with three CNNs on real landfill photos, then puts waste sorting in a phone app that works offline with a lighter model, DenseNet121.</p>
       <dl><div><dt>93.86% F1</dt><dd>macro average for the best model, ViT-B/16</dd></div><div><dt>On device</dt><dd>no network needed to classify a photo</dd></div></dl>
       <p class="tools">PyTorch, ONNX Runtime, Flutter, Firebase</p>
-      <div class="links"><a class="btn on" href="projects/trashgo.html">Case study</a><a class="btn" href="papers/vit-realwaste.pdf">Paper</a><a class="btn" href="https://github.com/djihad-elhak/waste-net">Code</a></div>
+      <div class="links"><a class="btn on" href="projects/trashgo.html">Case study</a><a class="btn" href="papers/vit-realwaste.pdf">Report</a><a class="btn" href="https://github.com/djihad-elhak/waste-net">Code</a></div>
     </article>
   </div>
   <div class="more"><h3>Also built</h3><ul>
@@ -177,6 +177,7 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
 </section>
 
 <style>
+.rn{max-width:62ch;margin:-14px 0 34px;color:var(--soft)}
 .papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2.6vw,40px)}
 .papers a{text-decoration:none;display:grid;gap:14px;align-content:start}
 .papers div{background:var(--c);padding:11% 14% 0;overflow:hidden;aspect-ratio:3/2}.papers img{width:100%}
@@ -184,14 +185,15 @@ h1{font-size:clamp(42px,5.7vw,92px);line-height:.96;letter-spacing:-.045em}
 @media(max-width:760px){.papers{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.papers{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec" id="papers">
-  <h2>Papers</h2>
+  <h2>Reports</h2>
+  <p class="rn">My projects, written up like research papers. They are not published or peer reviewed.</p>
   <div class="papers">
-    <a style="--c:#1f2bd6" href="papers/spermnet.pdf"><div><img src="img/paper-spermnet.webp" alt="First page of the SpermNet paper"></div><b>SpermNet: CPU-only detection, tracking and kinematic grading of human sperm motility</b></a>
-    <a style="--c:#ff72b0" href="papers/football-3d.pdf"><div><img src="img/paper-football.webp" alt="First page of the Football 3D paper"></div><b>Touch or bounce? Physics-constrained 3D reconstruction of football players and ball from six fixed cameras</b></a>
-    <a style="--c:#2b94fb" href="papers/aerotrace.pdf"><div><img src="img/paper-aerotrace.webp" alt="First page of the AeroTrace paper"></div><b>AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations</b></a>
-    <a style="--c:#ff4a24" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf"><div><img src="img/paper-oge.webp" alt="First page of the on-premise LLM paper"></div><b>On-premises LLM assistance for embedded flight software</b></a>
-    <a style="--c:#ffca0f" href="papers/kd-mobilevlm.pdf"><div><img src="img/paper-kd.webp" alt="First page of the distillation paper"></div><b>Pros and cons of knowledge distillation in foundation models from an evaluation perspective</b><span>Team paper, 4 authors</span></a>
-    <a style="--c:#21bf5f" href="papers/vit-realwaste.pdf"><div><img src="img/paper-vit-realwaste.webp" alt="First page of the ViT-RealWaste paper"></div><b>ViT-RealWaste: a leakage-aware benchmark of a Vision Transformer against CNNs for landfill waste classification</b></a>
+    <a style="--c:#1f2bd6" href="papers/spermnet.pdf"><div><img src="img/paper-spermnet.webp" alt="First page of the SpermNet report"></div><b>SpermNet: CPU-only detection, tracking and kinematic grading of human sperm motility</b><span>Internship report</span></a>
+    <a style="--c:#ff72b0" href="papers/football-3d.pdf"><div><img src="img/paper-football.webp" alt="First page of the Football 3D report"></div><b>Touch or bounce? Physics-constrained 3D reconstruction of football players and ball from six fixed cameras</b><span>Personal report</span></a>
+    <a style="--c:#2b94fb" href="papers/aerotrace.pdf"><div><img src="img/paper-aerotrace.webp" alt="First page of the AeroTrace report"></div><b>AeroTrace: verifiable question answering and change impact analysis for airworthiness regulations</b><span>Personal report</span></a>
+    <a style="--c:#ff4a24" href="https://github.com/djihad-elhak/onprem-genai-embedded/blob/main/paper/main.pdf"><div><img src="img/paper-oge.webp" alt="First page of the on-premise LLM report"></div><b>On-premises LLM assistance for embedded flight software</b><span>Personal report</span></a>
+    <a style="--c:#ffca0f" href="papers/kd-mobilevlm.pdf"><div><img src="img/paper-kd.webp" alt="First page of the distillation paper"></div><b>Pros and cons of knowledge distillation in foundation models from an evaluation perspective</b><span>Team paper, 4 authors, Université Paris-Saclay</span></a>
+    <a style="--c:#21bf5f" href="papers/vit-realwaste.pdf"><div><img src="img/paper-vit-realwaste.webp" alt="First page of the ViT-RealWaste report"></div><b>ViT-RealWaste: a leakage-aware benchmark of a Vision Transformer against CNNs for landfill waste classification</b><span>Personal report</span></a>
   </div>
 </section>
 
@@ -242,7 +244,7 @@ document.getElementById('strips').innerHTML=[
 ['football-3d','ball','Football 3D','3D vision','8.9 cm','median error, hidden view','#ff72b0','50% 48%'],
 ['aerotrace','plane','AeroTrace','RAG for aviation','91%','right rule in the top five','#2b94fb','34% 46%'],
 ['oge','sat','On-premise GenAI','Agents for flight code','21 of 28','test gaps closed','#ff4a24','47% 52%'],
-['kd-vlm','spheres','VLM distillation','Model compression','97.5%','accuracy kept, 7B to 3B','#ffca0f','46% 60%'],
+['kd-vlm','spheres','VLM distillation','Model compression','3 methods','compared, from 7B to 3B','#ffca0f','46% 60%'],
 ['trashgo','bottle','TrashGo','On-device vision','93.86% F1','on real landfill photos','#21bf5f','50% 46%'],
 ].map(p=>`<a class="${p[8]||''}" style="--c:${p[6]}" href="projects/${p[0]}.html"><img src="img/${p[1]}.webp" alt="" style="object-position:${p[7]}"><span><b>${p[2]}</b>${p[3]}</span><div><strong>${p[4]}</strong>${p[5]}</div></a>`).join('');
 </script>

@@ -17,7 +17,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><b><a class="k" href="../index.html">Djoud El Hak Belkhir</a></b><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#papers">Papers</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="#contact">Contact</a></header>
+<header class="nav"><b><a class="k" href="../index.html">Djoud El Hak Belkhir</a></b><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#papers">Reports</a><a href="../index.html#skills">Skills</a><a href="../index.html#education">Education</a><a href="#contact">Contact</a></header>
 <main id="main">
 <section class="band">
   <div class="pic"><img src="../img/bottle.webp" alt=""></div>
@@ -25,7 +25,7 @@
     <a class="back" href="../index.html#projects">All projects</a>
     <h1>ViT-RealWaste and TrashGo</h1>
     <p class="standfirst">A leakage-aware benchmark of a Vision Transformer against three CNNs for landfill waste classification, and the Flutter app that runs the classifier on the phone and turns a correct photo into a reward.</p>
-    <div class="links"><a class="btn on" href="../papers/vit-realwaste.pdf">Paper (PDF)</a><a class="btn" href="https://github.com/djihad-elhak/waste-net">Code</a></div>
+    <div class="links"><a class="btn on" href="../papers/vit-realwaste.pdf">Report (PDF)</a><a class="btn" href="https://github.com/djihad-elhak/waste-net">Code</a></div>
     <dl class="factsheet">
   <div><dt>Context</dt><dd>Personal project</dd></div>
   <div><dt>Period</dt><dd>2026</dd></div>
@@ -140,7 +140,7 @@
 <tr class="hl"><th scope="row">ViT-B/16</th><td>93.35%</td><td>93.86%</td><td>85.8 M</td><td>69.5 min</td></tr>
 </tbody></table></div>
 <p class="pull">ViT-B/16 has the best macro-F1 and ties Inception V3 on accuracy, but their intervals overlap almost completely: 481 images cannot rank them.</p>
-<p>The same errors (miscellaneous trash, metal and plastic) recur in every model, which points to label ambiguity rather than architecture as the main limit. The write-up is a manuscript, <a href="../papers/vit-realwaste.pdf"><em>ViT-RealWaste: A Leakage-Aware Benchmark of a Vision Transformer against CNNs for Landfill Waste Classification</em></a>.</p>
+<p>The same errors (miscellaneous trash, metal and plastic) recur in every model, which points to label ambiguity rather than architecture as the main limit. The full write-up is a report, <a href="../papers/vit-realwaste.pdf"><em>ViT-RealWaste: A Leakage-Aware Benchmark of a Vision Transformer against CNNs for Landfill Waste Classification</em></a>.</p>
 <h3>Limits</h3>
 <ul class="ticks">
   <li>One random split and one seed per model; the intervals ignore training variance.</li>
@@ -210,7 +210,7 @@
 <ul class="ticks">
   <li><b>Stack:</b> Flutter and Dart, Riverpod, GoRouter, Firebase Auth and Firestore, <code>onnxruntime_v2</code> on the CPU, flutter_map with OpenStreetMap, Cloudinary for photos.</li>
   <li><b>One contract between notebook and app:</b> NCHW float32 input, resize 256 then centre crop 224, ImageNet mean and standard deviation, the training class order, softmax before any threshold. If one line changes, the others change with it.</li>
-  <li><b>Shipped model:</b> the app currently ships the DenseNet121 export, the checkpoint the notebook validated end to end in ONNX Runtime; it is not one of the four models in the comparison. Target: under 800 ms per inference on a mid-range Android phone.</li>
+  <li><b>Model in the app:</b> DenseNet121, exported to ONNX. It is not one of the four models in the comparison. I chose it because it is much lighter than ViT-B/16, and because my goal with the app was to learn Android development. Target: under 800 ms per inference on a mid-range Android phone.</li>
   <li><b>Rewards:</b> base coins grow with how rare a category is in the audit mix, with bonuses for the first claim of the day and for 3- and 7-day streaks.</li>
 </ul>
 <figure class="phones">
